@@ -1,0 +1,46 @@
+# Required exclusions
+papers/
+models/
+
+# Experiment outputs and artifacts
+**/plots/
+**/results/
+**/result/
+**/outputs/
+**/output/
+**/runs/
+**/logs/
+**/checkpoints/
+**/ckpt/
+**/artifacts/
+
+# Model and training artifacts
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.h5
+
+# Local/editor/cache
+.idea/
+__pycache__/
+*.pyc
+
+# Large local prompt data files (non-code)
+*_prompt.json
+*_prompt_formatted.json
+
+# Experiment runtime logs/caches
+Reasoning_SFT/wandb/
+Reasoning_DPO/_tmp_dpo_inputs/
+
+# Generated training/eval data
+Long_CoT_Generate/train_*.json
+Short_CoT_Generate/train_*.json
+Reasoning_Eval/test_prompt_for_eval_chatml.json
+
+# Generated text logs
+*_correction_log.txt
+*_rejected_split_log.txt

@@ -1,0 +1,109 @@
+import os
+import json
+import argparse
+from typing import List, Dict
+
+
+def extract_final_recommendation(text: str) -> str:
+    """
+    从长 CoT 文本中提取简短版本（优先使用 'Final Recommendation:' 这一行）。
+    如果没有找到该字段，则退而取 <|im_end|> 前最后一行非空文本。
+    """
+    if not isinstance(text, str):
+        return ""
+
+    # 优先找 'Final Recommendation:'
+    marker = "Final Recommendation:"
+    if marker in text:
+        idx = text.rfind(marker)
+        # 找到 <|im_end|> 或文本末尾
+        end = text.find("<|im_end|>", idx)
+        if end == -1:
+            end = len(text)
+        line = text[idx:end].strip()
+        return line
+
+    # 退而求其次：取 <|im_end|> 前最后一行
+    main = text.split("<|im_end|>")[0]
+    lines = [l.strip() for l in main.splitlines() if l.strip()]
+    if lines:
+        return lines[-1]
+    return main.strip()
+
+
+def shrink_dpo_samples(samples: List[Dict]) -> List[Dict]:
+    """
+    将 DPO 样本从长 CoT 精简为短 completion：
+    - prompt 保持不变（仍然是 <|im_start|>user ...）
+    - chosen / rejected 只保留短版 Final Recommendation 行，并在末尾补上 <|im_end|>
+    - 去掉原始的 chosen_text / rejected_text 等长字段，避免显存与内存过大
+    """
+    new_samples: List[Dict] = []
+
+    for s in samples:
+        prompt = s.get("prompt", "")
+        chosen_full = s.get("chosen", "")
+        rejected_full = s.get("rejected", "")
+
+        chosen_short = extract_final_recommendation(chosen_full)
+        rejected_short = extract_final_recommendation(rejected_full)
+
+        # 保持 ChatML 结束标记，方便后续直接拼接
+        if not chosen_short.endswith("<|im_end|>"):
+            chosen_short = f"{chosen_short}<|im_end|>"
+        if not rejected_short.endswith("<|im_end|>"):
+            rejected_short = f"{rejected_short}<|im_end|>"
+
+        item: Dict = {
+            "prompt": prompt,
+            "chosen": chosen_short,
+            "rejected": rejected_short,
+        }
+
+        # 如需保留类型信息，可以带上 reject_type
+        if "reject_type" in s:
+            item["reject_type"] = s["reject_type"]
+
+        new_samples.append(item)
+
+    return new_samples
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Shrink DPO formatted data to shorter completions.")
+    parser.add_argument(
+        "--input_path",
+        type=str,
+        default="../models/dpo_qwen2.5_7b/formatted_data/train_dpo_formatted.json",
+        help="原始 DPO 格式数据路径（含长 CoT）",
+    )
+    parser.add_argument(
+        "--output_path",
+        type=str,
+        default="../models/dpo_qwen2.5_7b/formatted_data/train_dpo_formatted_shrunk.json",
+        help="精简后的 DPO 数据输出路径",
+    )
+    args = parser.parse_args()
+
+    print(f"Loading DPO data from {args.input_path} ...")
+    with open(args.input_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    if not isinstance(data, list):
+        raise ValueError("输入文件格式应为 JSON 列表（list of dicts）。")
+
+    print(f"Loaded {len(data)} samples. Shrinking completions ...")
+    shrunk = shrink_dpo_samples(data)
+
+    os.makedirs(os.path.dirname(args.output_path), exist_ok=True)
+    print(f"Saving shrunk DPO data to {args.output_path} ...")
+    with open(args.output_path, "w", encoding="utf-8") as f:
+        json.dump(shrunk, f, ensure_ascii=False, indent=2)
+
+    print(f"Done. Original samples: {len(data)}, shrunk samples: {len(shrunk)}")
+
+
+if __name__ == "__main__":
+    main()
+
+
