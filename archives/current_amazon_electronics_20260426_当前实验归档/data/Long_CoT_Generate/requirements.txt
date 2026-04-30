@@ -1,0 +1,15 @@
+# HTTP请求库（用于API调用）
+requests>=2.31.0
+
+# 进度条显示库
+tqdm>=4.66.0
+
+# 注意：本项目的其他依赖都是Python标准库，无需额外安装
+# - argparse: 命令行参数解析（Python 3.2+）
+# - json: JSON数据处理（Python 3.2+）
+# - os, sys: 系统操作（Python标准库）
+# - time: 时间处理（Python标准库）
+# - typing: 类型提示（Python 3.5+）
+# - importlib: 模块导入（Python 3.4+）
+# - datetime: 日期时间处理（Python标准库）
+

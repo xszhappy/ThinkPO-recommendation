@@ -12,11 +12,13 @@ class Config:
     # 默认API密钥：先读环境变量 DEEPSEEK_API_KEY，不存在时使用默认值
     DEEPSEEK_API_KEY: Optional[str] = os.getenv("DEEPSEEK_API_KEY") or "sk-20ee7b3f8aec4b5ba4c0b73a03c5a241"
     DEEPSEEK_API_BASE_URL: str = "https://api.deepseek.com/v1/chat/completions"
-    MODEL_NAME: str = "deepseek-chat"  # DeepSeek-R1模型名称
+    MODEL_NAME: str = "deepseek-v4-pro"  # DeepSeek V4 Pro
+    THINKING_TYPE: str = "disabled"  # 显式关闭 thinking 模式
+    REASONING_EFFORT: Optional[str] = None
     
     # 生成参数
-    MAX_TOKENS: int = 2048
-    TEMPERATURE: float = 0.7
+    MAX_TOKENS: int = 1024
+    TEMPERATURE: float = 0.6
     
     # 处理参数
     API_DELAY: float = 1.0  # API调用之间的延迟（秒）

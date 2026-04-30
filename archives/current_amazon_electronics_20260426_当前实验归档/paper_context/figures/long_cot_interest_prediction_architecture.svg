@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#667085"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4F83C4"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4F9D91"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#C9903D"/>
+    </marker>
+    <style>
+      .bg { fill: #FFFFFF; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 28px; font-weight: 700; fill: #1F2937; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #667085; }
+      .section-title { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1.6px; fill: #475467; }
+      .box-title { font-family: Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; fill: #1F2937; }
+      .box-text { font-family: Arial, Helvetica, sans-serif; font-size: 13px; fill: #475467; }
+      .small { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #667085; }
+      .tiny { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #667085; }
+      .formula { font-family: "Times New Roman", Times, serif; font-size: 16px; fill: #344054; font-style: italic; }
+      .panel { stroke-width: 1.2; rx: 24; ry: 24; }
+      .card { fill: #FFFFFF; stroke: #D0D5DD; stroke-width: 1.2; rx: 16; ry: 16; }
+      .mini { fill: #FFFFFF; stroke: #D0D5DD; stroke-width: 1.1; rx: 12; ry: 12; }
+      .arrow { stroke: #667085; stroke-width: 2.1; fill: none; marker-end: url(#arrow); }
+      .arrow-blue { stroke: #4F83C4; stroke-width: 2.2; fill: none; marker-end: url(#arrowBlue); }
+      .arrow-teal { stroke: #4F9D91; stroke-width: 2.2; fill: none; marker-end: url(#arrowTeal); }
+      .arrow-amber { stroke: #C9903D; stroke-width: 2.2; fill: none; marker-end: url(#arrowAmber); }
+      .dash { stroke-dasharray: 6 7; }
+      .icon { fill: none; stroke: #475467; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .badge { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; fill: #344054; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="920"/>
+
+  <text class="title" x="800" y="54" text-anchor="middle">Long-CoT Interest Prediction Framework</text>
+  <text class="subtitle" x="800" y="82" text-anchor="middle">Unified reasoning data construction, preference optimization, and candidate-level evaluation</text>
+
+  <!-- Section panels -->
+  <rect class="panel" x="52" y="128" width="250" height="650" fill="#F7FAFD" stroke="#D9E7F5"/>
+  <rect x="52" y="128" width="8" height="650" fill="#6FA8DC" rx="4"/>
+  <text class="section-title" x="82" y="163">INPUT</text>
+
+  <rect class="panel" x="338" y="128" width="395" height="650" fill="#F8FBFA" stroke="#D7ECE8"/>
+  <rect x="338" y="128" width="8" height="650" fill="#70B7AA" rx="4"/>
+  <text class="section-title" x="368" y="163">COT DATA CONSTRUCTION</text>
+
+  <rect class="panel" x="768" y="128" width="330" height="650" fill="#FFFDF7" stroke="#F1E3C4"/>
+  <rect x="768" y="128" width="8" height="650" fill="#D6A85A" rx="4"/>
+  <text class="section-title" x="798" y="163">PREFERENCE DATA</text>
+
+  <rect class="panel" x="1132" y="128" width="230" height="650" fill="#FAF9FC" stroke="#E5DDF2"/>
+  <rect x="1132" y="128" width="8" height="650" fill="#A58AD6" rx="4"/>
+  <text class="section-title" x="1162" y="163">TRAINING</text>
+
+  <rect class="panel" x="1394" y="128" width="154" height="650" fill="#FDF8F8" stroke="#F2DDDD"/>
+  <rect x="1394" y="128" width="8" height="650" fill="#D98D8D" rx="4"/>
+  <text class="section-title" x="1422" y="163">EVALUATION</text>
+
+  <!-- Input card -->
+  <rect class="card" x="82" y="210" width="190" height="190"/>
+  <g transform="translate(110 236)">
+    <ellipse class="icon" cx="34" cy="12" rx="32" ry="10"/>
+    <path class="icon" d="M2 12v58c0 5.5 14.3 10 32 10s32-4.5 32-10V12"/>
+    <path class="icon" d="M2 40c0 5.5 14.3 10 32 10s32-4.5 32-10"/>
+  </g>
+  <text class="box-title" x="177" y="333" text-anchor="middle">Amazon-Electronics</text>
+  <text class="box-text" x="177" y="357" text-anchor="middle">Leave-one-out split</text>
+  <text class="formula" x="177" y="383" text-anchor="middle">H, C, c*</text>
+
+  <rect class="mini" x="86" y="456" width="182" height="74" fill="#FFFFFF"/>
+  <text class="box-title" x="177" y="485" text-anchor="middle">User History</text>
+  <text class="formula" x="177" y="512" text-anchor="middle">H={h₁,...,hₙ}</text>
+
+  <rect class="mini" x="86" y="552" width="182" height="74" fill="#FFFFFF"/>
+  <text class="box-title" x="177" y="581" text-anchor="middle">Candidate Set</text>
+  <text class="formula" x="177" y="608" text-anchor="middle">C={c₁,...,cₘ}</text>
+
+  <!-- CoT generation -->
+  <rect class="card" x="368" y="198" width="328" height="124"/>
+  <g transform="translate(390 224)">
+    <path class="icon" d="M20 42c-12 0-18-8-18-17 0-8 6-15 15-16 4-8 12-12 21-10 8 2 14 8 16 16 8 1 14 7 14 15 0 7-5 12-13 12H20z"/>
+    <path class="icon" d="M27 24h24M27 34h18"/>
+  </g>
+  <text class="box-title" x="544" y="238" text-anchor="middle">Long-CoT Generator</text>
+  <text class="box-text" x="544" y="264" text-anchor="middle">DeepSeek-Chat API</text>
+  <text class="formula" x="544" y="293" text-anchor="middle">yL=(RL,c*)</text>
+
+  <rect class="card" x="368" y="358" width="328" height="124"/>
+  <g transform="translate(392 384)">
+    <rect class="icon" x="0" y="0" width="62" height="48" rx="8"/>
+    <path class="icon" d="M12 14h38M12 26h26M12 38h32"/>
+  </g>
+  <text class="box-title" x="544" y="398" text-anchor="middle">Short-CoT Generator</text>
+  <text class="box-text" x="544" y="424" text-anchor="middle">Qwen2.5-7B Local</text>
+  <text class="formula" x="544" y="453" text-anchor="middle">yS=(RS,c*)</text>
+
+  <rect class="card" x="368" y="538" width="150" height="138"/>
+  <g transform="translate(397 563)">
+    <circle class="icon" cx="28" cy="28" r="22"/>
+    <path class="icon" d="M18 29l8 8 17-19"/>
+  </g>
+  <text class="box-title" x="443" y="638" text-anchor="middle">Quality</text>
+  <text class="box-title" x="443" y="660" text-anchor="middle">Control</text>
+
+  <rect class="card" x="546" y="538" width="150" height="138"/>
+  <g transform="translate(576 564)">
+    <circle class="icon" cx="23" cy="23" r="17"/>
+    <path class="icon" d="M36 36l20 20"/>
+    <path class="icon" d="M14 22h18M22 14v18"/>
+  </g>
+  <text class="box-title" x="621" y="638" text-anchor="middle">Semantic</text>
+  <text class="box-title" x="621" y="660" text-anchor="middle">Retrieval</text>
+
+  <!-- Preference data -->
+  <rect class="card" x="798" y="198" width="270" height="102"/>
+  <text class="box-title" x="933" y="232" text-anchor="middle">Preferred Response</text>
+  <text class="box-text" x="933" y="258" text-anchor="middle">Clean long-CoT reasoning</text>
+  <text class="formula" x="933" y="284" text-anchor="middle">y+ = yL</text>
+
+  <rect class="card" x="798" y="334" width="270" height="250"/>
+  <text class="box-title" x="933" y="368" text-anchor="middle">Rejected Responses</text>
+  <text class="box-text" x="933" y="394" text-anchor="middle">Multi-type hard negatives</text>
+
+  <rect class="mini" x="822" y="420" width="106" height="42" fill="#FFF8EB"/>
+  <text class="small" x="875" y="446" text-anchor="middle">Short-CoT</text>
+  <rect class="mini" x="940" y="420" width="106" height="42" fill="#FFF8EB"/>
+  <text class="small" x="993" y="446" text-anchor="middle">Wrong-Long</text>
+  <rect class="mini" x="822" y="476" width="106" height="42" fill="#FFF8EB"/>
+  <text class="small" x="875" y="502" text-anchor="middle">WR+CD</text>
+  <rect class="mini" x="940" y="476" width="106" height="42" fill="#FFF8EB"/>
+  <text class="small" x="993" y="502" text-anchor="middle">CR+WD</text>
+  <rect class="mini" x="822" y="532" width="106" height="42" fill="#FFF8EB"/>
+  <text class="small" x="875" y="558" text-anchor="middle">No-Reason</text>
+  <rect class="mini" x="940" y="532" width="106" height="42" fill="#FFF8EB"/>
+  <text class="small" x="993" y="558" text-anchor="middle">Mixed</text>
+
+  <rect class="card" x="798" y="632" width="270" height="94"/>
+  <text class="box-title" x="933" y="666" text-anchor="middle">Preference Triples</text>
+  <text class="formula" x="933" y="696" text-anchor="middle">Dpref={(x,y+,y-)}</text>
+
+  <!-- Training -->
+  <rect class="card" x="1162" y="222" width="170" height="150"/>
+  <g transform="translate(1212 246)">
+    <circle class="icon" cx="26" cy="26" r="22"/>
+    <path class="icon" d="M13 29c7-17 22-17 28 0"/>
+    <path class="icon" d="M17 38h26"/>
+  </g>
+  <text class="box-title" x="1247" y="318" text-anchor="middle">SFT</text>
+  <text class="box-text" x="1247" y="342" text-anchor="middle">Learn long-CoT</text>
+  <text class="small" x="1247" y="362" text-anchor="middle">Qwen2.5-7B</text>
+
+  <rect class="card" x="1162" y="456" width="170" height="168"/>
+  <g transform="translate(1210 480)">
+    <path class="icon" d="M10 36h20l8-20 9 40 8-20h18"/>
+    <path class="icon" d="M16 62h52"/>
+  </g>
+  <text class="box-title" x="1247" y="552" text-anchor="middle">DPO</text>
+  <text class="box-text" x="1247" y="576" text-anchor="middle">Preference tuning</text>
+  <text class="formula" x="1247" y="605" text-anchor="middle">LDPO</text>
+
+  <!-- Evaluation -->
+  <rect class="card" x="1420" y="222" width="102" height="122"/>
+  <text class="box-title" x="1471" y="260" text-anchor="middle">Final</text>
+  <text class="box-title" x="1471" y="282" text-anchor="middle">Rec.</text>
+  <text class="small" x="1471" y="312" text-anchor="middle">extract</text>
+
+  <rect class="card" x="1420" y="390" width="102" height="122"/>
+  <text class="box-title" x="1471" y="430" text-anchor="middle">Candidate</text>
+  <text class="box-title" x="1471" y="452" text-anchor="middle">Match</text>
+  <text class="formula" x="1471" y="482" text-anchor="middle">M(·)</text>
+
+  <rect class="card" x="1420" y="558" width="102" height="150"/>
+  <text class="box-title" x="1471" y="596" text-anchor="middle">Metrics</text>
+  <text class="small" x="1471" y="628" text-anchor="middle">Acccand</text>
+  <text class="small" x="1471" y="652" text-anchor="middle">Hitin-pool</text>
+  <text class="small" x="1471" y="676" text-anchor="middle">Length</text>
+
+  <!-- Arrows -->
+  <path class="arrow-blue" d="M272 304 C310 304 324 260 366 260"/>
+  <path class="arrow-teal" d="M272 586 C310 586 324 420 366 420"/>
+
+  <path class="arrow-teal" d="M544 322 L544 356"/>
+  <path class="arrow-teal" d="M544 482 C544 512 508 520 476 538"/>
+  <path class="arrow-blue" d="M532 322 C514 404 470 454 444 536"/>
+  <path class="arrow-amber" d="M518 607 L544 607"/>
+
+  <path class="arrow-blue" d="M518 584 C612 506 706 244 796 244"/>
+  <path class="arrow-amber" d="M696 607 C735 546 760 488 796 462"/>
+  <path class="arrow-amber dash" d="M621 676 C690 704 736 699 796 689"/>
+  <path class="arrow-amber" d="M933 584 L933 630"/>
+
+  <path class="arrow-blue" d="M1068 250 C1102 250 1124 280 1160 296"/>
+  <path class="arrow-amber" d="M1068 680 C1104 658 1122 580 1160 550"/>
+  <path class="arrow" d="M1247 372 L1247 454"/>
+
+  <path class="arrow" d="M1332 540 C1370 540 1392 282 1418 282"/>
+  <path class="arrow" d="M1471 344 L1471 388"/>
+  <path class="arrow" d="M1471 512 L1471 556"/>
+
+  <!-- Arrow labels -->
+  <rect x="300" y="232" width="62" height="24" rx="12" fill="#FFFFFF" stroke="#D9E7F5"/>
+  <text class="tiny" x="331" y="249" text-anchor="middle">long</text>
+  <rect x="300" y="514" width="62" height="24" rx="12" fill="#FFFFFF" stroke="#D7ECE8"/>
+  <text class="tiny" x="331" y="531" text-anchor="middle">short</text>
+  <rect x="698" y="650" width="78" height="24" rx="12" fill="#FFFFFF" stroke="#F1E3C4"/>
+  <text class="tiny" x="737" y="667" text-anchor="middle">hard neg.</text>
+  <rect x="1090" y="650" width="58" height="24" rx="12" fill="#FFFFFF" stroke="#F1E3C4"/>
+  <text class="tiny" x="1119" y="667" text-anchor="middle">triples</text>
+
+  <!-- Bottom notes -->
+  <rect class="mini" x="372" y="728" width="320" height="34" fill="#FFFFFF"/>
+  <text class="badge" x="532" y="750" text-anchor="middle">Shared prompts, different generators</text>
+
+  <rect class="mini" x="802" y="744" width="262" height="34" fill="#FFFFFF"/>
+  <text class="badge" x="933" y="766" text-anchor="middle">Quality &gt; quantity</text>
+
+  <rect class="mini" x="1166" y="660" width="162" height="44" fill="#FFFFFF"/>
+  <text class="badge" x="1247" y="688" text-anchor="middle">LoRA + 4-bit</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "removed_source_ids": [
+    "894"
+  ],
+  "created_counts": {
+    "train_long_cot_home_kitchen_clean.json": 6517,
+    "train_long_cot_home_kitchen_gt_clean.json": 6517,
+    "train_long_cot_home_kitchen_rejected_clean.json": 4297
+  },
+  "clean_gt_count": 6517,
+  "missing_new_id_count": 0,
+  "malformed_count": 0,
+  "empty_recommendation_decision_count": 0,
+  "answer_not_in_candidates_count": 0,
+  "answer_not_in_candidates_sample": []
+}

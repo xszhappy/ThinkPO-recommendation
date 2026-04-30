@@ -1,0 +1,93 @@
+% Paper-ready tables for the long-CoT recommendation thesis.
+% Usage:
+%   \usepackage{booktabs}
+%   \usepackage{siunitx}
+%   \usepackage{threeparttable}
+%   \input{papers/tables_for_paper}
+
+% ---------------- Table 1 ----------------
+\begin{table}[t]
+\centering
+\caption{Overall performance under the Amazon-Electronics candidate recommendation protocol.}
+\label{tab:overall_stage}
+\begin{threeparttable}
+\begin{tabular}{ll
+                S[table-format=2.2]
+                S[table-format=3.2]
+                c}
+\toprule
+{Type} & {Method} & {HitRatio@1 (\%)} & {ValidRatio (\%)} & {Rel. improv. vs Base} \\
+\midrule
+Traditional SR & Caser       & 14.27 & 100.00 & -54.37\% \\
+Traditional SR & GRU4Rec     & 18.40 & 100.00 & -41.16\% \\
+Traditional SR & SASRec      & 17.60 & 100.00 & -43.72\% \\
+Traditional SR & BERT4Rec    & 16.20 & 100.00 & -48.19\% \\
+\midrule
+LLM Rec.       & DeepSeek-R1 & 26.53 & 98.00  & -15.16\% \\
+LLM Rec.       & RecSAVER    & 29.53 & 98.33  & -5.56\% \\
+LLM Rec.       & TALLRec     & 33.13 & 98.00  & +5.95\% \\
+LLM Rec.       & LLaRA       & 34.00 & 99.87  & +8.73\% \\
+Semantic       & BGE-large-en & 35.20 & 100.00 & +12.57\% \\
+\midrule
+Generative     & Qwen2.5-7B  & 31.27 & 98.40  & -- \\
+Generative     & SFT         & 35.93 & 99.33  & +14.90\% \\
+Generative     & DPO (best grid) & 36.73 & 99.40 & +17.46\% \\
+Generative     & DPO (process-error) & 38.07 & 99.67 & +21.75\% \\
+Generative     & DPO (top-positive + process-error) & {\bfseries 38.20} & 99.53 & {\bfseries +22.16\%} \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+% ---------------- Table 2 ----------------
+\begin{table}[t]
+\centering
+\caption{Ablation on hard-negative design.}
+\label{tab:hard_negative_ablation}
+\begin{threeparttable}
+\begin{tabular}{l
+                S[table-format=2.2]
+                S[table-format=3.2]
+                S[table-format=3.2]
+                c}
+\toprule
+{Negative design} & {HitRatio@1 (\%)} & {ValidRatio (\%)} & {Avg. tokens} & {Rel. improv. vs SFT} \\
+\midrule
+Wrong-long-CoT only            & 26.60 & 98.40 & 485.80 & -25.97\% \\
+Short-CoT only                 & 36.07 & 99.67 & 534.90 & +0.39\% \\
+No-reasoning only              & 36.87 & 99.40 & 530.66 & +2.62\% \\
+Decision-error only            & 36.87 & 96.27 & 517.66 & +2.62\% \\
+Decision-error + short-CoT     & 35.40 & 99.60 & 533.01 & -1.47\% \\
+Process-error + short-CoT      & 36.47 & {\bfseries 99.80} & 529.72 & +1.50\% \\
+Process-priority mixed negatives & 36.53 & 98.73 & 506.55 & +1.67\% \\
+Process-error only             & {\bfseries 38.07} & 99.67 & {\bfseries 491.35} & {\bfseries +5.96\%} \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+% ---------------- Table 3 ----------------
+\begin{table}[t]
+\centering
+\caption{Cross-category validation on Amazon-Electronics and Home \& Kitchen.}
+\label{tab:cross_dataset}
+\begin{threeparttable}
+\begin{tabular}{ll
+                S[table-format=2.2]
+                S[table-format=3.2]
+                S[table-format=3.2]
+                c}
+\toprule
+{Dataset} & {Method} & {HitRatio@1 (\%)} & {ValidRatio (\%)} & {Avg. tokens} & {Rel. improv. vs Base} \\
+\midrule
+Amazon-Electronics & Qwen2.5-7B & 31.27 & 98.40  & 756.74 & -- \\
+Amazon-Electronics & SFT        & 35.93 & 99.33  & 523.75 & +14.90\% \\
+Amazon-Electronics & Best DPO   & {\bfseries 38.20} & 99.53 & 494.83 & {\bfseries +22.16\%} \\
+\midrule
+Home \& Kitchen    & Qwen2.5-7B & 26.87 & 99.73  & 662.90 & -- \\
+Home \& Kitchen    & SFT        & 29.13 & 100.00 & 439.55 & +8.44\% \\
+Home \& Kitchen    & Best DPO   & {\bfseries 31.07} & 100.00 & 439.30 & {\bfseries +15.63\%} \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}

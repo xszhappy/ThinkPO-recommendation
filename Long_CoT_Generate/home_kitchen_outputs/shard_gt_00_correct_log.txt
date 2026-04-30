@@ -1,0 +1,8 @@
+input=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen.json
+rejected_input=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen_rejected.json
+output=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\shard_gt_00.json
+start=0, end=1630
+initial_correct=509
+corrected=1023
+still_unmatched=1
+still_rejected_saved_to=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\shard_gt_00_rejected_still.json

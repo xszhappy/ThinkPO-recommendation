@@ -1,0 +1,9 @@
+input=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen.json
+rejected_input=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen_rejected.json
+output=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen_gt_part_03.json
+start=4890, end=6518
+initial_correct=553
+corrected=312
+still_unmatched=0
+final_correct_so_far=1628
+still_rejected_saved_to=D:\Desktop\毕设\TPO\ThinkPO-recommendation\Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen_gt_part_03_rejected_still.json

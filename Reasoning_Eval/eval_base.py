@@ -74,6 +74,14 @@ def extract_prediction_text(
     ]
 
     text = generated_text
+    # 与 eval_dpo_unformatted.py 对齐：处理 markdown 标题式推荐段开头
+    stripped = text.lstrip()
+    if stripped.lower().startswith("### recommendation"):
+        nl = stripped.find("\n")
+        if nl != -1:
+            text = stripped[nl + 1 :].strip()
+        else:
+            text = stripped.strip()
     pos = -1
     for m in markers:
         i = text.rfind(m)
@@ -82,7 +90,8 @@ def extract_prediction_text(
             break
 
     if pos == -1:
-        return text.strip().splitlines()[-1].strip() if text.strip() else ""
+        # 与 eval_dpo_unformatted.py 对齐：无显式 marker 时使用整段文本
+        return text.strip()
 
     sub = text[pos:].strip()
     for sep in ["\n", "<|im_end|>"]:
@@ -120,10 +129,30 @@ def match_to_candidates(
     name_key: str,
     threshold: float,
 ) -> tuple:
-    """将任意文本模糊匹配到候选池。返回 (best_candidate, best_score)。"""
-    best_cand: Optional[Dict[str, Any]] = None
-    best_score: float = 0.0
+    """与 eval_dpo_unformatted.py 对齐：先后向点名匹配，再回退模糊匹配。"""
+    text_norm = normalize_text(text)
+    if not text_norm:
+        return None, 0.0
 
+    # 第一步：从后往前找，谁最后一次在文本中被点名。
+    best_cand: Optional[Dict[str, Any]] = None
+    best_pos: int = -1
+    for cand in candidates:
+        cand_name = cand.get(name_key, "")
+        cand_norm = normalize_text(cand_name)
+        if not cand_norm:
+            continue
+        pos = text_norm.rfind(cand_norm)
+        if pos != -1 and pos > best_pos:
+            best_pos = pos
+            best_cand = cand
+
+    if best_cand is not None and best_pos != -1:
+        return best_cand, 1.0
+
+    # 第二步：回退到模糊匹配。
+    best_cand = None
+    best_score: float = 0.0
     for cand in candidates:
         cand_name = cand.get(name_key, "")
         score = fuzzy_similarity(text, cand_name)
@@ -134,6 +163,39 @@ def match_to_candidates(
     if best_cand is not None and best_score >= threshold:
         return best_cand, best_score
     return None, 0.0
+
+
+def extract_recommendation_span(full_text: str) -> str:
+    """与 eval_dpo_unformatted.py 对齐：抽取更可能包含最终推荐的片段。"""
+    if not full_text:
+        return ""
+
+    text = full_text.replace("\r\n", "\n")
+    lower = text.lower()
+    trigger_words = [
+        "final recommendation",
+        "recommend",
+        "most suitable",
+        "therefore",
+    ]
+
+    best_pos = -1
+    for tw in trigger_words:
+        i = lower.rfind(tw)
+        if i != -1 and i > best_pos:
+            best_pos = i
+
+    if best_pos == -1:
+        return full_text.strip()
+
+    tail = text[best_pos:]
+    lines = tail.splitlines()
+    kept_lines: List[str] = []
+    for line in lines:
+        kept_lines.append(line)
+        if line.strip() == "":
+            break
+    return "\n".join(kept_lines).strip()
 
 
 def load_base_model_and_tokenizer(
@@ -305,7 +367,9 @@ def evaluate_base(
                 return_token_type_ids=False,
             ).get("input_ids", [])
         )
-        pred_text = extract_prediction_text(generated_text)
+        # 与 eval_dpo_unformatted.py 对齐：先抽推荐段，再抽最终推荐文本
+        rec_span = extract_recommendation_span(generated_text)
+        pred_text = extract_prediction_text(rec_span)
         pred_text_norm = normalize_text(pred_text)
         label_norm = normalize_text(label)
 
@@ -346,8 +410,9 @@ def evaluate_base(
             )
             has_gt_in_pool = gt_cand is not None
 
+            # 与 eval_dpo_unformatted.py 对齐：候选匹配使用完整生成文本
             pred_cand, pred_score = match_to_candidates(
-                pred_text,
+                generated_text,
                 candidates,
                 name_key=candidate_name_key,
                 threshold=pred_match_threshold,

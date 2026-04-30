@@ -1,6 +1,20 @@
 # Required exclusions
-papers/
 models/
+archives/*.zip
+
+# Paper artifacts; keep papers/*.py and papers/*.tex trackable.
+papers/*.pdf
+papers/*.docx
+papers/*.xlsx
+papers/~$*
+papers/docx_render_check*/
+papers/render_check*/
+papers/formula_images/
+papers/figures/
+papers/home&kitchen/
+papers/__pycache__/
+papers/参考内容配图/
+papers/参考文献原文/
 
 # Experiment outputs and artifacts
 **/plots/

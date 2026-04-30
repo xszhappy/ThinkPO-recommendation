@@ -301,6 +301,14 @@ class DeepSeekAPIClient:
                 "type": "json_object"
             }
         }
+
+        thinking_type = getattr(Config, "THINKING_TYPE", None)
+        if thinking_type:
+            data["thinking"] = {"type": thinking_type}
+
+        reasoning_effort = getattr(Config, "REASONING_EFFORT", None)
+        if reasoning_effort and thinking_type != "disabled":
+            data["reasoning_effort"] = reasoning_effort
         
         try:
             response = requests.post(

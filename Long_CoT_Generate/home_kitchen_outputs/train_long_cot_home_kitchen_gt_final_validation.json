@@ -1,0 +1,53 @@
+{
+  "generated_count": 6518,
+  "rejected_count": 4298,
+  "gt_count": 6518,
+  "missing_count": 0,
+  "missing_sample": [],
+  "extra_count": 0,
+  "extra_sample": [],
+  "malformed_count": 0,
+  "malformed_sample": [],
+  "empty_recommendation_decision_count": 0,
+  "empty_recommendation_decision_sample": [],
+  "unmatched_by_project_rule_count": 0,
+  "unmatched_by_project_rule_sample": [],
+  "answer_not_in_candidates_count": 1,
+  "answer_not_in_candidates_sample": [
+    "894"
+  ],
+  "part_files": [
+    {
+      "file": "train_long_cot_home_kitchen_gt_part_00.json",
+      "count": 1630,
+      "range": [
+        0,
+        1629
+      ]
+    },
+    {
+      "file": "train_long_cot_home_kitchen_gt_part_01.json",
+      "count": 1630,
+      "range": [
+        1630,
+        3259
+      ]
+    },
+    {
+      "file": "train_long_cot_home_kitchen_gt_part_02.json",
+      "count": 1630,
+      "range": [
+        3260,
+        4889
+      ]
+    },
+    {
+      "file": "train_long_cot_home_kitchen_gt_part_03.json",
+      "count": 1628,
+      "range": [
+        4890,
+        6517
+      ]
+    }
+  ]
+}

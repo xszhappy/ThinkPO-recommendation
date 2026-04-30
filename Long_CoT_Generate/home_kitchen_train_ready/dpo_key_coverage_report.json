@@ -1,0 +1,23 @@
+{
+  "wrcd": {
+    "negative_count": 2745,
+    "top4000_matched_count": 1695,
+    "top4000_unmatched_count": 2305,
+    "all_positive_matched_count": 2745,
+    "all_positive_unmatched_count": 3772
+  },
+  "crwd": {
+    "negative_count": 6517,
+    "top4000_matched_count": 4000,
+    "top4000_unmatched_count": 0,
+    "all_positive_matched_count": 6517,
+    "all_positive_unmatched_count": 0
+  },
+  "merged": {
+    "negative_count": 6517,
+    "top4000_matched_count": 4000,
+    "top4000_unmatched_count": 0,
+    "all_positive_matched_count": 6517,
+    "all_positive_unmatched_count": 0
+  }
+}

@@ -11,18 +11,25 @@
 - `CR+WD`（correct reasoning + wrong decision）  
   脚本：`generate_rejected_cot_correct_reasoning_wrong_decision.py`
 
+## 合并（提升覆盖率）
+
+由于 `WR+CD` 需要在“同决策组”内检索邻居，生成数量往往小于 `CR+WD`。可将两者合并成一个更完整的 rejected 集合：
+
+- 合并策略：同一条任务（history + candidates）若两者都存在，则 **WR+CD 覆盖 CR+WD**；否则用 CR+WD 补齐。
+- 脚本：`merge_hard_negatives_wrcd_over_crwd.py`
+
 ## 快速命令
 
 ```bash
 python HardNegative_CoT_Similarity/generate_rejected_cot_wrong_reasoning_correct_decision.py
 python HardNegative_CoT_Similarity/generate_rejected_cot_correct_reasoning_wrong_decision.py
+python HardNegative_CoT_Similarity/merge_hard_negatives_wrcd_over_crwd.py
 ```
 
 ## 输入输出
 
 - 默认输入：`Long_CoT_Generate/train_long_cot_gt.json`
 - 默认输出：对应 `*_wrong_reasoning_correct_decision.json` / `*_correct_reasoning_wrong_decision.json`
-- 可选日志：`--replace_log_json`（未设置时自动生成 `*_replacement_log.json`）
 
 ## 常用参数
 
@@ -63,10 +70,8 @@ python HardNegative_CoT_Similarity/generate_rejected_cot_correct_reasoning_wrong
 
 ## 2. 当前实现状态（已同步）
 
-- 两脚本均支持 `tqdm` 进度条
-- 两脚本均支持替换日志：`--replace_log_json`
-- 若不显式提供日志路径，自动生成同名后缀文件：`*_replacement_log.json`
-- 输出格式与 `Reasoning_DPO/dpo.py` 兼容（JSON dict 结构）
+- 输出格式与 DPO 训练脚本兼容（JSON dict 结构）
+- 不写入 `status` 字段（避免被当作 still_rejected 过滤）
 
 ## 3. 快速使用
 
@@ -89,7 +94,6 @@ python HardNegative_CoT_Similarity/generate_rejected_cot_correct_reasoning_wrong
 - `--num_rejected_per_anchor`：每个 anchor 生成的 rejected 数量
 - `--topk_neighbors`：候选邻居数量
 - `--use_faiss`：启用 Faiss 加速近邻检索
-- `--replace_log_json`：替换日志路径
 
 WR+CD 额外常用参数：
 
@@ -104,5 +108,41 @@ WR+CD 必须“同决策组替换”，当分组里大量样本是 singleton（�
 
 - WR+CD 默认输出：`Long_CoT_Generate/train_long_cot_gt_wrong_reasoning_correct_decision.json`
 - CR+WD 默认输出：`Long_CoT_Generate/train_long_cot_gt_correct_reasoning_wrong_decision.json`
-- 替换日志默认输出：对应 `output_json` 同目录同名后缀 `*_replacement_log.json`
 
+## 7. 合并两种 hard negative（WR+CD 覆盖 CR+WD）
+
+### 7.1 默认合并（推荐）
+
+```bash
+python HardNegative_CoT_Similarity/merge_hard_negatives_wrcd_over_crwd.py
+```
+
+默认输入：
+- `Long_CoT_Generate/train_long_cot_gt_wrong_reasoning_correct_decision.json`
+- `Long_CoT_Generate/train_long_cot_gt_correct_reasoning_wrong_decision.json`
+
+默认输出：
+- `Long_CoT_Generate/train_long_cot_gt_merged_hard_negatives_wrcd_over_crwd.json`
+
+### 7.2 可选：同一 key 保留多条记录
+
+默认每个 key 只保留一条记录（优先覆盖率）。若你希望同一 key 保留多条 rejected（训练阶段再随机抽取），可用：
+
+```bash
+python HardNegative_CoT_Similarity/merge_hard_negatives_wrcd_over_crwd.py --keep_all_wrcd_per_key
+python HardNegative_CoT_Similarity/merge_hard_negatives_wrcd_over_crwd.py --keep_all_crwd_per_key
+```
+
+# 2026-04-26 实验结论：过程错误优先混合负样本
+
+待办事项1对应的过程错误优先混合负样本实验已经完成。该实验以 CR+WD（推理正确但决策错误）负样本序列为基础，在存在 WR+CD（推理错误但决策正确）负样本的位置优先使用 WR+CD 进行覆盖，最终得到：
+
+- WR+CD 原始样本数：2564
+- CR+WD 原始样本数：6755
+- 过程错误优先混合样本数：6755
+- 评测文件：`Reasoning_Eval/results/eval_dpo_metrics_wrcd_crwd.json`
+- 候选级准确率：36.53%
+- 入池命中率：98.73%
+- 平均输出长度：506.55 tokens
+
+该结果没有超过当前最优的“仅 WR+CD 负样本”设置（38.07%），因此在论文中应作为探索性组合消融，而不是新的最优方案。它支持的结论是：过程错误优先混合负样本能够补足样本规模，但如果混入的错误来源降低了偏好边界的一致性，增加样本量并不必然带来更高准确率。
