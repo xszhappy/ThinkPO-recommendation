@@ -1,6 +1,6 @@
 # Required exclusions
 models/
-archives/*.zip
+archives/
 
 # Paper artifacts; keep papers/*.py and papers/*.tex trackable.
 papers/*.pdf
