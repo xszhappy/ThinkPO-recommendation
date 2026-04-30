@@ -1,25 +1,25 @@
-## Reasoning_SFT
+# Reasoning_SFT
 
-## 用途
+该目录保存监督微调（SFT）脚本。SFT 阶段的目标是让基础模型学习候选集合推荐任务、四段式推理模板和最终推荐决策格式，为后续 DPO 提供稳定初始模型。
 
-基于长思维链数据进行 SFT 训练。
+## 核心脚本
 
-## 主要脚本
+- `sft.py`：常规 SFT 训练入口。
+- `sft_ac.py`：针对特定配置或实验环境的 SFT 训练脚本。
+- `sft_oom.py`：用于显存受限环境的 SFT 训练脚本。
 
-- `sft.py`：标准训练入口  
-- `sft_ac.py`：梯度累积优化版本  
-- `sft_oom.py`：显存约束版本
+## 训练要点
 
-## 快速命令
+- 输入数据应包含用户交互历史、候选物品集、四段式推理和最终推荐决策。
+- 推荐训练轮数为 4。
+- 学习率曲线采用余弦退火调度，预热比例为 0.1。
+- 最大序列长度建议保持 2048，以减少长思维链截断。
 
-```bash
-cd Reasoning_SFT
-python sft.py train --model_name ../models/Qwen2.5-7B-Instruct --dataset ../Long_CoT_Generate/train_long_cot_gt.json
-```
+## 论文相关说明
 
-## 输入输出
+实验观察表明，SFT 训练不足会影响后续 DPO 的格式遵循能力。若模型尚未充分学习“用户画像理解、物品特征分析、匹配逻辑推理、推荐决策”的输出结构，DPO 难以单独弥补该基础能力不足。
 
-- 输入：`../Long_CoT_Generate/train_long_cot_gt.json`
-- 输出模型：`../models/sft_qwen2.5_7b/final_checkpoint/`
-- 输出格式化数据：`../models/sft_qwen2.5_7b/formatted_data/`
+## 注意事项
 
+- 训练产物默认不提交到 GitHub。
+- 若修改训练参数，应同步更新论文实验设置和 `AGENT.md`。

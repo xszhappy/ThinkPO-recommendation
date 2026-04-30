@@ -1,21 +1,31 @@
-## Reasoning_Eval
+# Reasoning_Eval
 
-## 用途
+该目录负责推荐生成结果评测。评测目标是判断模型最终推荐结果是否命中候选集合中的目标物品，同时记录输出是否合法、输出长度和不同长度区间的准确率。
 
-统一评估 Base / SFT / DPO，并输出结果、指标与绘图输入。
+## 核心指标
 
-## 主要脚本
+- `HitRatio@1`：主指标，表示模型最终推荐结果是否命中目标候选项。
+- `ValidRatio`：生成结果能否被映射回候选物品集。
+- 简单准确率：预测文本与答案文本直接匹配的比例。
+- 模糊匹配准确率：经过归一化和模糊匹配后的命中比例。
+- 平均输出长度：用于分析性能提升是否来自更长输出。
 
-- `format_eval_data_from_test_prompt.py`
-- `eval_base.py`
-- `eval_sft.py`
-- `eval_dpo.py`
-- `eval_dpo_unformatted.py`
-- `add_output_length_stats_to_metrics.py`
+## 核心脚本
 
-## 快速命令
+- `format_eval_data_from_test_prompt.py`：将测试样本整理为评测输入。
+- `eval_base.py`：评测基础 Qwen2.5-7B-Instruct。
+- `eval_sft.py`：评测 SFT 模型。
+- `eval_dpo.py`：评测 DPO 模型。
+- `eval_dpo_unformatted.py`：评测非标准格式输出。
+- `eval_ds.py`：调用 DeepSeek-Chat API 进行评测。
+- `eval_ds_parallel_4.py`：DeepSeek API 并发评测版本。
+- `add_output_length_stats_to_metrics.py`：补充输出长度统计。
+- `compare_eval_results.py`：比较多组评测结果。
+- `output_length_stats.py`：长度分桶和长度-正确性关系分析。
 
-```bash
+## 常用命令
+
+```powershell
 cd Reasoning_Eval
 python format_eval_data_from_test_prompt.py
 python eval_base.py
@@ -23,25 +33,25 @@ python eval_sft.py
 python eval_dpo.py
 ```
 
-## 输出
+DeepSeek API 评测：
 
-- `results/eval_*_results.json`
-- `results/eval_*_metrics.json`
+```powershell
+python eval_ds.py --test_data_path ./test_prompt_for_eval_chatml.json
+python eval_ds_parallel_4.py --test_data_path ./test_prompt_for_eval_chatml.json
+```
 
-## 绘图
+## 结果文件
 
-- 当前论文图入口：`plots/paper_suite_altstyle/plot_paper_multi_evidence_altstyle.py`（`fig1`~`fig7`）  
-- 图组说明与写作要点：`plots/paper_suite_altstyle/README_中文.md`  
-- `plots/paper_suite_altstyle/legacy/` 仅用于历史复现
+常见输出位于 `results/`，包括：
 
-## 2026-04-26 结果与图表接管记录
+- `eval_*_results.json`：逐样本预测、匹配结果和输出文本。
+- `eval_*_metrics.json`：汇总指标。
 
-本轮已将新增实验纳入评测结果整理：
+`results/` 默认不提交，论文引用结果前需要确认统计文件与图表来源一致。
 
-- BGE-large-en-v1.5 语义检索基线：`results/eval_bge_large_retrieval.json`，候选级准确率 35.20%。
-- SASRec 基线：`results/eval_sasrec_baseline.json`，候选级准确率 13.20%。
-- BERT4Rec 基线：`results/eval_bert4rec_baseline.json`，候选级准确率 16.20%。
-- 过程错误优先混合负样本：`results/eval_dpo_metrics_wrcd_crwd.json`，候选级准确率 36.53%，入池命中率 98.73%，平均输出长度 506.55 tokens。该设置以 CR+WD 序列补足覆盖范围，并在同一任务存在 WR+CD 样本时优先保留 WR+CD 信号。
-- 高一致性正样本 + 过程错误型负样本：`results/eval_dpo_metrics_top_positive_wrcd_negative.json`，候选级准确率 38.20%，入池命中率 99.53%，平均输出长度 494.83 tokens。该设置使用推理—决策相似度筛选后的 4000 条正样本，并结合过程错误型负样本，是当前 Amazon-Electronics 实验中的最高结果。
+## 当前论文使用口径
 
-图表入口统一由 `plots/paper_suite_altstyle/plot_paper_multi_evidence_altstyle.py` 维护。新增组合实验已加入负样本消融图、难负样本规模与性能图、相对规模图和分桶准确率支持度图；高一致性正样本实验已纳入总性能图、长度—准确率帕累托图和命中率分解图。论文正文中以“过程错误优先混合负样本”和“高一致性正样本”表述相关实验，避免直接使用文件名作为实验名称。
+- Amazon-Electronics 主实验使用 1500 条测试样本。
+- Home & Kitchen 迁移实验只保留 Base、SFT 和当前最优 DPO 策略。
+- 所有性能提升统一使用相对提升百分比表述。
+- 论文正文不直接写评测文件名，应写“基础模型、SFT 模型、DPO 模型”等语义化名称。

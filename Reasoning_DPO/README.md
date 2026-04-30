@@ -1,32 +1,30 @@
-## Reasoning_DPO
+# Reasoning_DPO
 
-## 用途
+该目录保存直接偏好优化（DPO）训练脚本。DPO 阶段通过优选响应和拒绝响应构成偏好对，使模型更倾向于生成推理充分、决策正确且格式稳定的推荐回答。
 
-执行 DPO 训练，支持多源负样本组装与训练启动。
+## 核心脚本
 
-## 主要脚本
+- `dpo.py`：常规 DPO 训练入口。
+- `dpo_full.py`：完整配置或扩展版本 DPO 训练脚本。
+- `train_dpo_wrong_long_from_generated.py`：基于生成式负样本进行 DPO 训练的脚本。
 
-- `dpo.py`：标准 DPO 训练入口  
-- `train_dpo_wrong_long_from_generated.py`：多源数据组装 + 训练入口  
-- `dpo_full.py`：保留版训练脚本
+## 数据格式
 
-## 快速命令
+DPO 训练数据通常包含：
 
-```bash
-cd Reasoning_DPO
-python dpo.py train --help
-python train_dpo_wrong_long_from_generated.py --help
-```
+- 输入 `x`：用户交互历史和候选物品集。
+- 优选响应 `y+`：正确且推理质量较高的长思维链响应。
+- 拒绝响应 `y-`：短思维链、过程错误型、决策错误型或混合负样本。
 
-## 关键输入
+## 训练要点
 
-- 长思维链：`Long_CoT_Generate/train_long_cot_gt.json`
-- 短思维链：`Short_CoT_Generate/train_short_cot_gt.json`
-- 各类 rejected：由上游脚本生成
+- DPO 学习率通常小于 SFT 学习率。
+- 偏好强度系数需要与数据质量共同调节。
+- 最大序列长度建议保持 2048。
+- DPO 阶段采用余弦退火学习率调度；预热比例对训练稳定性有明显影响。
 
-## 关键输出
+## 注意事项
 
-- 模型目录：`../models/dpo_qwen2.5_7b/`
-- 格式化数据：`formatted_data/`
-- 最终权重：`final_checkpoint/`
-
+- DPO 不适合作为从零学习输出模板的主要手段。
+- 如果 SFT 模型无法稳定输出四段式推理，需先回到 SFT 阶段修正。
+- 论文中应描述偏好对构造逻辑，不直接暴露脚本文件名。

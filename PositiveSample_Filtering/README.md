@@ -1,74 +1,35 @@
-## PositiveSample_Filtering：基于推理与决策一致性的正样本筛选
+# PositiveSample_Filtering
 
-本目录用于从“正样本训练集”中筛选更优质的样本子集，用于后续训练或对比实验。
+该目录用于正样本筛选。核心思想是对长思维链正样本中的推理部分和最终决策部分分别进行语义编码，计算二者余弦相似度，并选择一致性较高的样本作为优质正样本参与 DPO 训练。
 
-核心思路是：对每条样本的
+## 核心脚本
 
-- 推理部分（通常是第 1 到第 3 步）
-- 决策部分（通常是第 4 步或最终推荐）
+- `select_positive_by_reason_decision_similarity.py`：计算推理-决策一致性分数并筛选 Top-N 正样本。
 
-分别做向量表示，然后计算两者相似度。相似度越高，表示该样本的推理表达与最终决策在语义上更一致，更可能是质量较高、结构更清晰的正样本。
+## 方法说明
 
----
+对每条正样本：
 
-## 1. 脚本
+1. 取前三段推理内容作为推理文本。
+2. 取 Recommendation Decision 作为决策文本。
+3. 使用 embedding 模型分别编码推理文本和决策文本。
+4. 计算余弦相似度。
+5. 按相似度排序，选取前 N 条高一致性样本。
 
-- `select_positive_by_reason_decision_similarity.py`
+该筛选只使用训练集内部文本，不使用测试集样本或测试集标签，因此不构成测试集信息泄漏。
 
-功能：
+## 常用命令
 
-1. 读取输入 JSON（默认是长推理正样本数据）
-2. 为每条样本构造两段文本：推理段、决策段
-3. 分别编码成向量并计算余弦相似度
-4. 按相似度从高到低排序，选取前 N 条输出为新的 JSON
-
----
-
-## 2. 默认输入输出
-
-默认输入：
-
-- `Long_CoT_Generate/train_long_cot_gt.json`
-
-默认输出：
-
-- `Long_CoT_Generate/train_long_cot_gt_top_reason_decision_similarity.json`
-
-输出格式是 JSON dict（`{"0": {...}, "1": {...}}`），可直接被后续训练脚本读取。
-
----
-
-## 3. 运行示例
-
-在仓库根目录运行：
-
-```bash
-python PositiveSample_Filtering/select_positive_by_reason_decision_similarity.py --top_n 2000
+```powershell
+cd PositiveSample_Filtering
+python select_positive_by_reason_decision_similarity.py
 ```
 
-保存排序分数（便于抽查 top 样本）：
+## 输出
 
-```bash
-python PositiveSample_Filtering/select_positive_by_reason_decision_similarity.py \
-  --top_n 2000 \
-  --save_scores_json PositiveSample_Filtering/_tmp_top_scores.json
-```
+- `*_top*_reason_decision_similarity.json`：筛选后的正样本。
+- `*_reason_decision_similarity_scores.json`：样本级一致性得分。
 
----
+## 论文表述建议
 
-## 4. 常用参数
-
-- `--top_n`：保留多少条样本
-- `--min_reason_chars`：推理文本太短则跳过（默认 30）
-- `--min_decision_chars`：决策文本太短则跳过（默认 5）
-- `--embedding_model`：本地 embedding 模型目录或模型名
-- `--pooling`：向量池化方式（默认 mean）
-- `--max_length`：编码截断长度（默认 512）
-
----
-
-## 5. 说明与注意
-
-1. 相似度是“推理段向量”和“决策段向量”的语义一致性分数，并不直接等价于推荐准确率。
-2. 若你希望进一步提升筛选质量，可在筛选后再结合其它条件（例如输出长度范围、结构完整性）做二次过滤。
-
+论文中建议称为“基于推理-决策一致性的正样本筛选”，不要直接写脚本名或变量名。

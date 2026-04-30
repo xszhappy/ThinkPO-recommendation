@@ -1,28 +1,32 @@
-# Home & Kitchen 长思维链构建记录
+# Home & Kitchen 长思维链生成输出说明
 
-## 数据来源
+该目录保存 Home & Kitchen 数据集长思维链生成和 GT 纠错阶段的中间结果。该目录是生成过程记录，不建议直接作为训练入口；训练应优先使用 `Long_CoT_Generate/home_kitchen_train_ready/` 中的 clean 文件。
 
-- 原始训练集：`papers/home&kitchen/train_prompt.json`，5018 条。
-- 原始验证集：`papers/home&kitchen/valid_prompt.json`，1500 条。
-- 本轮构建将训练集与验证集统一作为训练构建数据。
-- 格式化并合并后的输入文件：`papers/home&kitchen/formatted/train_valid_prompt_formatted.json`，6518 条，编号范围为 0 到 6517。
+## 文件类型
 
-## 当前保留文件
+- `train_long_cot_home_kitchen.json`：初始长思维链生成结果。
+- `train_long_cot_home_kitchen_rejected.json`：初次生成后推荐决策未命中标准答案的样本。
+- `train_long_cot_home_kitchen_gt.json`：经过 GT 纠错后的合并结果。
+- `train_long_cot_home_kitchen_gt_final_validation.json`：最终完整性与命中情况检查结果。
+- `shard_gen_*.json`：并发生成分片结果。
+- `shard_gt_*.json`：并发 GT 纠错分片结果。
+- `*_correct_log.txt`：纠错过程日志。
+- `*_rejected_still.json`：纠错后仍未命中的样本。
+- `*_backup.json`：关键步骤备份文件。
 
-- 长思维链生成结果：`train_long_cot_home_kitchen.json`。
-- 错误分离结果：`train_long_cot_home_kitchen_rejected.json`。
-- 原先普通纠错合并结果：`train_long_cot_home_kitchen_gt.json`。
-- 普通纠错合并结果备份：`train_long_cot_home_kitchen_gt_pre_until_matched_backup.json`。
-- 分片生成结果：`shard_gen_*.json`。
-- 分片普通纠错结果：`shard_gt_*.json`。
+## 当前处理原则
 
-## 使用方式
+- 生成后必须检查样本 id 是否连续。
+- 若因网络问题导致样本缺失，应补齐缺失序列，不应简单跳过。
+- GT 纠错要求最终推荐决策与标准答案匹配；无法匹配的样本应记录到 `*_rejected_still.json`。
+- 如果原始样本存在 `answer` 不在 `candidates` 中的异常，应在训练准备阶段剔除，而不是向候选集中补加答案。
 
-后续若需要按原流程重新执行普通纠错，使用项目原脚本：
+## 后续使用
 
-```powershell
-$env:PYTHONIOENCODING='utf-8'
-python Long_CoT_Generate\3.correct_rejected_long_cot_gt.py --input Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen.json --rejected Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen_rejected.json --output Long_CoT_Generate\home_kitchen_outputs\train_long_cot_home_kitchen_gt.json --delay 0.2 --max-correction-retries 3
+该目录适合排查生成过程，不适合直接训练。当前训练推荐入口为：
+
+```text
+Long_CoT_Generate/home_kitchen_train_ready/
 ```
 
-说明：当前目录已清理掉额外的循环纠错、守护进程和可见终端辅助脚本，仅保留数据文件与原流程相关结果。
+如需复查生成质量，优先查看最终验证文件和纠错日志。
